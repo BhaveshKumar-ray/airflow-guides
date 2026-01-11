@@ -10,3 +10,8 @@ I would use n8n for quick alerts—like sending a Slack message the second a fil
 
 4. One improvement needed before production use.
  I would hide the email address and table names using Airflow Variables. This makes the code safer because you aren't writing sensitive information directly in the script.
+ # Meaningful Change Explanation
+I modified the DAG logic by renaming the SnowflakeOperator task to `check_data_quality`. 
+This change moves the pipeline beyond a simple data transfer by adding a 
+validation layer that counts the rows in the destination table, ensuring 
+integrity before the final success email is dispatched.
